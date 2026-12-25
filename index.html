@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motchi für die MacBook-Notch</title>
+<meta name="description" content="Motchi macht aus der Notch deines MacBooks etwas Nützliches: Musik, Timer, Ziele, Screenshots und ein Haustier. Kostenlos.">
+<meta property="og:title" content="Motchi: Da oben wohnt jetzt was">
+<meta property="og:description" content="Musik, Timer, Ziele, Screenshots und ein Haustier, direkt in der Notch deines MacBooks. Kostenlos.">
+<meta property="og:image" content="https://motchi.app/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="bilder/icon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="szene" aria-hidden="true"></canvas>
+<div id="tierchen" aria-hidden="true"></div>
+<div id="vorhang" aria-hidden="true"></div>
+
+<nav id="leiste">
+  <a href="#start"><b>Motchi</b></a><a href="#laden">Laden</a><a class="breit" href="#mehr">Gut zu wissen</a>
+  <span></span>
+  <a class="breit" href="impressum.html">Impressum</a><a class="breit" href="datenschutz.html">Datenschutz</a>
+</nav>
+<div id="motchi" role="region" aria-label="Die Notch zum Ausprobieren"></div>
+
+<main id="tag">
+  <section id="start"><div class="satz"><h1>Da oben wohnt jetzt was.</h1><p>Motchi macht aus der Notch deines MacBooks den nützlichsten Fleck am Bildschirm. <span class="maus">Fahr mal mit der Maus hin.</span><span class="finger">Tipp mal drauf.</span> Und dann scroll dich durch den Tag.</p></div></section>
+  <section><div class="satz"><h2>Mathe. 25&nbsp;Minuten. Los.</h2><p>Jedes Ziel hat seinen eigenen Timer, auch drei auf einmal. Hak oben eins ab und schau, was Motchi macht.</p></div></section>
+  <section><div class="satz"><h2>Fünf Screenshots, ein Griff.</h2><p>Sie sammeln sich von selbst in der Notch. Danach ziehst du alle zusammen in den Chat.</p></div></section>
+  <section><div class="satz"><h2>Text aus allem, was du siehst.</h2><p><kbd>⌘⇧2</kbd> drücken, Rahmen ziehen, einfügen. Gerade kopiert: <output id="kopie">noch nichts</output></p></div></section>
+  <section><div class="satz"><h2>Und jetzt alle mal leise.</h2><p>Der Fokus-Vorhang macht alles dunkel, außer dem Fenster, an dem du arbeitest. Der Schalter ist oben.</p></div></section>
+  <section><div class="satz"><h2>Dein Song färbt den Himmel.</h2><p>Drück oben auf weiter und schau raus. So eine Landschaft lebt mit Motchi auch auf deinem Schreibtisch.</p></div></section>
+  <section><div class="satz"><h2>Du bist die Notch.</h2><p>Links, rechts, nichts durchlassen. Motchi wirft, und er wird schneller.</p></div></section>
+  <section id="laden"><div class="satz"><h2>Gute Nacht, Motchi.</h2><p>Ab morgen wohnt er bei dir. Kostenlos, für macOS 15 oder neuer.</p><a class="laden" href="https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg">Motchi laden</a></div></section>
+</main>
+
+<section id="mehr">
+  <div>
+    <h2>So kommt Motchi auf deinen Mac</h2>
+    <p>Motchi.dmg öffnen, Motchi in „Programme“ ziehen, starten. Die Notch klappt einmal auf und zeigt sich. Nach Kalender, Kamera oder Kontakten fragt macOS erst, wenn du die Funktion benutzt.</p>
+    <p>Am schönsten ist Motchi auf einem MacBook mit Notch. Ohne Notch sitzt er oben in der Mitte. Er spricht Deutsch.</p>
+  </div>
+  <div>
+    <details open><summary>Was kann Motchi noch?</summary><p>Spotify und Apple Music steuern, Termine zeigen, Anrufe annehmen, Kopiertes merken, kurz als Spiegel dienen, den Mac wach halten, Lautstärke und Akku anzeigen. Was du nicht brauchst, blendest du aus.</p></details>
+    <details><summary>Kann ich selbst etwas einbauen?</summary><p>Ja. Ein Add-on ist ein Ordner mit einer kleinen Webseite. Es bekommt ein eigenes Symbol in der Notch und darf nur, was du ihm beim Hinzufügen erlaubst.</p></details>
+    <details><summary>Was passiert mit meinen Daten?</summary><p>Ziele, Bilder und Texte bleiben auf deinem Mac. Es gibt kein Konto. Einmal am Tag fragt Motchi bei GitHub nach Updates. Daran sehe ich nur, wie viele Macs das insgesamt tun. Albumcover kommen direkt von Spotify.</p></details>
+    <details><summary>Bleibt Motchi kostenlos?</summary><p>Gerade ja. Später kann es eine Kaufversion geben. Alte Versionen kann ich abschalten, zum Beispiel wenn sie einen Fehler haben.</p></details>
+  </div>
+  <footer><span>Ein Nebenbei-Projekt von getyourgrind</span><a href="https://github.com/getyourgrind/motchi/issues">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+</section>
+<script src="szene.js"></script>
+<script src="motchi.js"></script>
+</body>
+</html>
