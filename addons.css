@@ -11,6 +11,8 @@
 .buehne small{display:block;margin-top:14px;font-size:14px;line-height:1.45;max-width:40ch;opacity:.85}
 .dazu{display:inline-block;margin-top:22px;background:#000;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;padding:13px 28px;border-radius:0 0 20px 20px;transition:padding .35s cubic-bezier(.3,1.7,.5,1)}
 .dazu:hover{padding:19px 38px 22px}
+.buehne .hinweis:not(:empty){margin-top:18px;background:#fff;color:#16181d;border-radius:16px;padding:16px 18px 18px;max-width:400px}
+.buehne .hinweis p{margin:0 0 6px;font-size:1rem}.hinweis a{display:inline-block;margin-top:8px;background:var(--orange);color:#241000;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 20px}.hinweis a:hover{background:#ffb15f}
 
 #staub{background:#2c5a57}
 .fenster{position:relative;width:min(640px,100%);aspect-ratio:16/10.5;margin:0 auto;background:#fff;color:#1c1c1e;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0006,0 0 0 1px #0003}

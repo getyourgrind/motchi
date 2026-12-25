@@ -1,8 +1,11 @@
 "use strict";
 const $=(s,e=document)=>e.querySelector(s),ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 
-// --- Hinzufügen: Motchi fragt selbst noch einmal nach. Ohne Motchi passiert nichts, darum der Hinweis.
-document.querySelectorAll('.dazu').forEach(a=>a.addEventListener('click',()=>{const s=a.nextElementSibling;s.setAttribute('role','status');s.textContent='Schau hoch, Motchi fragt dich in der Notch. Tut sich nichts? Dann fehlt dir Motchi 1.1.2, den Download findest du ganz unten.'}));
+// --- Hinzufügen: Motchi fragt selbst noch einmal nach. Fehlt es oder ist es zu alt, passiert nichts, darum der Knopf.
+const mac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2;
+document.querySelectorAll('.dazu').forEach(a=>{const h=document.createElement('div');h.className='hinweis';h.setAttribute('role','status');a.after(h);
+  a.addEventListener('click',e=>{if(!mac){e.preventDefault();h.innerHTML='<p>Das geht nur auf dem Mac. Öffne dort motchi.app/addons.</p>';return}
+    h.innerHTML='<p><b>Schau hoch.</b> Motchi fragt dich oben in der Notch.</p><p>Tut sich nichts? Dann ist dein Motchi zu alt oder noch nicht da.</p><a href="https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg">Neues Motchi laden</a>'})});
 
 // --- Staub
 {const f=$('.fenster'),l=$('canvas',f),c=l.getContext('2d');let B=0,H=0,weg=new Set,alt=null,warte=0;
