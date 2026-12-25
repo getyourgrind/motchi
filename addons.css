@@ -1,0 +1,43 @@
+/* Add-on-Store: jedes Add-on hat seine eigene Bühne, auf der man es ausprobiert */
+.store .kappe{position:fixed;z-index:9}
+.store header{padding:clamp(96px,17vh,170px) var(--rand) clamp(40px,8vh,80px)}
+.store header h1{font-size:clamp(2.7rem,8vw,6.6rem)}
+.store header p{margin-top:18px;font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:44ch;color:#d5d8dc}
+.buehne{position:relative;overflow:clip;min-height:min(86vh,820px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:40px 5vw;align-items:end;padding:clamp(48px,8vh,90px) var(--rand)}
+.buehne .spiel{align-self:center;position:relative;z-index:1}
+.buehne .text{position:relative;z-index:4}
+.buehne h2{font-size:clamp(2.3rem,4.4vw,4rem)}
+.buehne .text p{margin-top:14px;font-size:clamp(1rem,1.3vw,1.15rem);max-width:38ch}
+.buehne small{display:block;margin-top:14px;font-size:14px;line-height:1.45;max-width:40ch;opacity:.85}
+.dazu{display:inline-block;margin-top:22px;background:#000;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;padding:13px 28px;border-radius:0 0 20px 20px;transition:padding .35s cubic-bezier(.3,1.7,.5,1)}
+.dazu:hover{padding:19px 38px 22px}
+
+#staub{background:#2c5a57}
+.fenster{position:relative;width:min(640px,100%);aspect-ratio:16/10.5;margin:0 auto;background:#fff;color:#1c1c1e;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0006,0 0 0 1px #0003}
+.titel{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#ececee;font-size:13px;font-weight:600;color:#55555a}
+.titel i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.titel i:nth-child(2){background:#febc2e}.titel i:nth-child(3){background:#28c840}.titel span{margin-left:10px}
+.blatt2{padding:clamp(18px,5%,40px)}.blatt2 b{font-size:clamp(1.2rem,2.4vw,1.8rem);letter-spacing:-.02em}.blatt2 p{margin-top:12px;font-size:clamp(.9rem,1.3vw,1.05rem);max-width:42ch}
+.fenster canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;transition:opacity .6s}
+
+#drama{background:#5c0f1e repeating-linear-gradient(90deg,#0000 0 34px,#0003 58px,#0000 84px)}
+.akku{width:min(430px,86%);margin:0 auto}.akku svg{width:100%}
+.akku label{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-top:26px;font-variant-numeric:tabular-nums}
+.akku input{grid-column:1/-1;width:100%;height:36px;accent-color:#fff;cursor:grab;margin:0}
+.kabel{margin-top:10px;background:#fff;color:#4a0a17;font-weight:700;border-radius:99px;padding:10px 22px}
+.rede{position:relative;z-index:3;min-height:3.2em;margin:22px auto 0;text-align:center;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600;line-height:1.35;text-wrap:balance;max-width:24ch}
+.dunkel{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
+
+#flieger{background:linear-gradient(#1f5c96,#2f74b0)}
+#flieger .spiel{height:min(52vh,430px);min-height:300px}
+.datei{position:absolute;left:4%;top:50%;translate:0 -50%;display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:600;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;z-index:3}
+.datei svg{width:74px;filter:drop-shadow(0 8px 14px #0004);pointer-events:none}.datei:active{cursor:grabbing}
+.paul{position:absolute;right:0;top:50%;translate:0 -50%;width:min(46%,320px);text-align:center;font-size:14px;font-weight:600}
+.schirm{aspect-ratio:16/10;background:#e8a35a;border:7px solid #0b0b0d;border-radius:14px 14px 4px 4px;position:relative;overflow:hidden}
+.notch{position:absolute;top:-1px;left:50%;translate:-50% 0;width:34%;height:9%;background:#000;border-radius:0 0 8px 8px;display:grid;place-items:center;overflow:hidden;transition:width .4s cubic-bezier(.3,1.5,.5,1),height .4s cubic-bezier(.3,1.5,.5,1)}
+.notch span{opacity:0;font-size:12px;transition:opacity .15s}.da .notch{width:62%;height:26%}.da .notch span{opacity:1;transition-delay:.15s}
+.fuss{height:9px;background:#c3c9cf;border-radius:2px 2px 12px 12px;margin:0 -7% 12px}
+.papier{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;visibility:hidden;z-index:4;filter:drop-shadow(0 10px 10px #0003);pointer-events:none}
+
+.ende{padding:12vh var(--rand) 40px;display:grid;grid-template-columns:1fr 1fr;gap:48px 8vw}
+.ende h2{font-size:clamp(1.8rem,3vw,2.6rem)}.ende p{margin-top:14px;color:var(--leise);max-width:50ch}
+@media(max-width:820px){.buehne{grid-template-columns:minmax(0,1fr);min-height:0}.ende{grid-template-columns:1fr}#flieger .spiel{height:300px}.datei{left:0}}
