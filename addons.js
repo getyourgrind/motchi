@@ -7,6 +7,41 @@ document.querySelectorAll('.dazu').forEach(a=>{const h=document.createElement('d
   a.addEventListener('click',e=>{if(!mac){e.preventDefault();h.innerHTML='<p>Das geht nur auf dem Mac. Öffne dort motchi.app/addons.</p>';return}
     h.innerHTML='<p><b>Schau hoch.</b> Motchi fragt dich oben in der Notch.</p><p>Tut sich nichts? Dann ist dein Motchi zu alt oder noch nicht da.</p><a href="https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg">Neues Motchi laden</a>'})});
 
+// --- Passt rein
+{const b=$('.brocken'),o=$('output',b),s=$('#passt .spiel');let laeuft=0;
+b.addEventListener('click',()=>{if(laeuft)return;laeuft=1;b.classList.add('klein');const t0=performance.now(),weg=s.clientWidth-130;b.style.translate=weg+'px 0';
+  requestAnimationFrame(function zahl(t){const k=Math.min(1,Math.max(0,(t-t0)/550));o.textContent=(84-74.2*k).toLocaleString('de-DE',{maximumFractionDigits:k<1?0:1})+' MB';if(k<1)requestAnimationFrame(zahl)});
+  setTimeout(()=>{b.classList.remove('klein');b.style.translate='';o.textContent='84 MB';laeuft=0},4200)})}
+
+// --- Stummtaste
+{const s=$('#stumm'),b=$('.mikro',s),w=[...s.querySelectorAll('.wellen i')],t=$('.sagt',s);let aus=false,sicht=false,lauf=0;
+const male=z=>{w.forEach((i,n)=>i.style.scale='1 '+(aus?.06:ruhig.matches?.3+.4*Math.abs(Math.sin(n)):.15+.8*Math.abs(Math.sin(z/210+n*1.7)*Math.sin(z/530+n*.6))));lauf=sicht&&!aus&&!ruhig.matches?requestAnimationFrame(male):0};
+b.addEventListener('click',()=>{aus=!aus;b.setAttribute('aria-pressed',aus);s.classList.toggle('aus',aus);t.textContent=aus?'Niemand hört dich':'Alle hören dich';cancelAnimationFrame(lauf);male(performance.now())});
+new IntersectionObserver(([e])=>{sicht=e.isIntersecting;cancelAnimationFrame(lauf);male(performance.now())}).observe(s)}
+
+// --- App-Sets
+{const s=$('#sets'),f=$('.apps',s),k=[...s.querySelectorAll('.wahl button')];
+const A={Kalender:['#fff','<path d="M22 26h48v44H22z" fill="#eee"/><path d="M22 22h48v14H22z" fill="#e5322d"/>'],Notizen:['#ffd84d','<path d="M24 34h44M24 47h44M24 60h26" stroke="#6b5200" stroke-width="5" stroke-linecap="round"/>'],Rechner:['#3a3d44','<path d="M30 32h32" stroke="#fff" stroke-width="9" stroke-linecap="round"/><g fill="#ff9f3c"><circle cx="30" cy="52" r="5"/><circle cx="46" cy="52" r="5"/><circle cx="62" cy="52" r="5"/><circle cx="30" cy="67" r="5"/><circle cx="46" cy="67" r="5"/><circle cx="62" cy="67" r="5"/></g>'],Browser:['#e9f3ff','<circle cx="46" cy="46" r="25" fill="#2f7fe0"/><path d="M60 32L50 50 32 60 42 42z" fill="#fff"/>'],
+  Musik:['#ff4f6d','<path d="M37 62V32l26-6v30" fill="none" stroke="#fff" stroke-width="5"/><circle cx="31" cy="62" r="7" fill="#fff"/><circle cx="57" cy="56" r="7" fill="#fff"/>'],Spiel:['#2ec26b','<path d="M22 58c0-26 6-26 24-26s24 0 24 26c0 12-12 8-15-2H37c-3 10-15 14-15 2z" fill="#fff"/><path d="M36 40v10M31 45h10" stroke="#2ec26b" stroke-width="4"/><circle cx="58" cy="45" r="4" fill="#2ec26b"/>'],Chat:['#8fd3ff','<path d="M22 28h48v30H44L32 70V58H22z" fill="#17294f"/>'],Filme:['#16181d','<path d="M34 28l32 18-32 18z" fill="#ff9f3c"/>'],Buch:['#ff9f3c','<path d="M46 32c-8-6-16-6-24-4v34c8-2 16-2 24 4 8-6 16-6 24-4V28c-8-2-16-2-24 4z" fill="#fff"/><path d="M46 32v34" stroke="#c96f12" stroke-width="3"/>']};
+const S={Schule:['Kalender','Notizen','Rechner','Browser','Musik'],Zocken:['Spiel','Chat','Musik'],Abends:['Filme','Buch','Chat']};
+const zeig=n=>{f.innerHTML=S[n].map(a=>`<div><svg viewBox="0 0 92 92" aria-hidden="true"><rect width="92" height="92" rx="21" fill="${A[a][0]}"/>${A[a][1]}</svg>${a}</div>`).join('');if(!ruhig.matches)[...f.children].forEach((d,i)=>d.animate({opacity:[0,1],scale:[.3,1.08,1]},{duration:420,delay:i*70,fill:'backwards',easing:'ease-out'}))};
+k.forEach(b=>b.addEventListener('click',()=>{k.forEach(x=>x.setAttribute('aria-pressed',x===b));zeig(b.textContent)}));zeig('Schule')}
+
+// --- Krachmacher
+{const h=$('.haufen'),b=$('.finden'),N=['Mail','Referat','Karten','Rezept','Browser','Fotos','Spiel','Video','Notizen','Chat','Musik','Wetter'],L=['Browser','Spiel','Video','Chat','Musik'];let zuletzt='';
+h.innerHTML=N.map(n=>`<div>${n}</div>`).join('');
+b.addEventListener('click',()=>{if(h.classList.contains('da')){h.classList.remove('da');b.textContent='Wer macht hier Krach?';return}
+  const w=L.filter(n=>n!==zuletzt),n=zuletzt=w[Math.random()*w.length|0];[...h.children].forEach(d=>d.classList.toggle('laut',d.textContent===n));h.classList.add('da');b.textContent=`${n} war's. Noch mal`})}
+
+// --- Link-Putzer: dieselben Regeln wie in Motchi
+{const e=$('#lang'),b=$('.putzen'),z=$('.sauber'),immer=/^(utm_.*|fbclid|gclid|gclsrc|dclid|gbraid|wbraid|msclkid|yclid|ttclid|twclid|igshid|igsh|mc_cid|mc_eid|_ga|_gl|mkt_tok|vero_id|oly_anon_id|oly_enc_id|_hsenc|_hsmi|srsltid)$/i;
+const orte=[[/(^|\.)(youtube\.com|youtu\.be)$/,/^(si|feature|pp)$/i],[/(^|\.)spotify\.com$/,/^(si|context|nd)$/i],[/(^|\.)(x|twitter)\.com$/,/^(s|t|ref_src|ref_url)$/i],[/(^|\.)tiktok\.com$/,/^(_t|_r|is_from_webapp|sender_device|web_id|is_copy_url)$/i],[/(^|\.)reddit\.com$/,/^(share_id|rdt)$/i],[/(^|\.)linkedin\.com$/,/^(trk|trackingid|rcm)$/i]];
+b.addEventListener('click',()=>{z.textContent='';const t=e.value.trim();let u;try{u=new URL(t);if(!/^https?:$/.test(u.protocol))throw 0}catch{z.textContent='Das ist kein Link.';return}
+  const teil=(s,weg)=>{const x=document.createElement(weg?'s':'span');x.textContent=s;z.append(x)},a=/^(www\.)?amazon\.(com|[a-z]{2}|com?\.[a-z]{2})$/.test(u.hostname)&&u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/);
+  const [vorne,...r]=t.split('#')[0].split('?'),p=r.join('?').split('&').filter(Boolean),hash=t.includes('#')?t.slice(t.indexOf('#')):'';
+  const weg=q=>{const n=q.split('=')[0];return a?!/^(th|psc)$/.test(n):immer.test(n)||orte.some(([h,m])=>h.test(u.hostname)&&m.test(n))},bleibt=p.filter(q=>!weg(q)),raus=p.filter(weg),kurz=a?u.origin+'/dp/'+a[1]:vorne;
+  const neu=kurz+(bleibt.length?'?'+bleibt.join('&'):'')+hash;if(neu===t){z.textContent='Der ist schon sauber.';return}e.value=neu;teil('Weg damit: ');teil((kurz!==vorne?vorne.slice(u.origin.length)+' ':'')+raus.join(' '),true)})}
+
 // --- Staub
 {const f=$('.fenster'),l=$('canvas',f),c=l.getContext('2d');let B=0,H=0,weg=new Set,alt=null,warte=0;
 const zufall=(a,b)=>a+Math.random()*(b-a);
