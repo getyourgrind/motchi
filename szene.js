@@ -1,4 +1,5 @@
 "use strict";
+const EN=document.documentElement.lang==="en",T=(de,en)=>EN?en:de;
 // Die Landschaft: ein Tag, gezeichnet auf eine einzige Fläche. Keine Bibliothek, keine Bilder.
 const $=s=>document.querySelector(s),klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),weich=x=>{x=klemm(x);return x*x*(3-2*x)};
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -11,6 +11,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="bilder/icon.png">
+<link rel="alternate" hreflang="de" href="https://motchi.app/">
+<link rel="alternate" hreflang="en" href="https://motchi.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://motchi.app/en/">
+<script id="sprache">/* Wer von außen kommt und kein Deutsch eingestellt hat, landet auf Englisch. Innerhalb der Seite entscheidet der Link. */
+if(!/^de/i.test(navigator.language||'de')&&!document.referrer.startsWith(location.origin+'/')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace('/en/'+location.search+location.hash)</script>
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
@@ -21,7 +26,7 @@
 <nav id="leiste">
   <a href="#start"><b>Motchi</b></a><a href="#laden">Laden</a><a class="breit" href="addons.html">Add-ons</a><a class="breit" href="#mehr">Gut zu wissen</a>
   <span></span>
-  <a class="breit" href="impressum.html">Impressum</a><a class="breit" href="datenschutz.html">Datenschutz</a>
+  <a class="breit" href="/en/" hreflang="en" lang="en">English</a><a class="breit" href="impressum.html">Impressum</a><a class="breit" href="datenschutz.html">Datenschutz</a>
 </nav>
 <div id="motchi" role="region" aria-label="Die Notch zum Ausprobieren"></div>
 
@@ -49,7 +54,7 @@
     <details><summary>Was passiert mit meinen Daten?</summary><p>Ziele, Bilder und Texte bleiben auf deinem Mac. Es gibt kein Konto. Beim Start und etwa einmal am Tag fragt Motchi bei GitHub nach Updates. Daran sehe ich nur, wie viele Macs das insgesamt tun. Albumcover kommen direkt von Spotify.</p></details>
     <details><summary>Bleibt Motchi kostenlos?</summary><p>Gerade ja. Später kann es eine Kaufversion geben. Alte Versionen kann ich abschalten, zum Beispiel wenn sie einen Fehler haben.</p></details>
   </div>
-  <footer><span>Ein Nebenbei-Projekt von getyourgrind</span><a href="https://github.com/getyourgrind/motchi/issues">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+  <footer><span>Ein Nebenbei-Projekt von getyourgrind</span><a href="/en/" hreflang="en" lang="en">English</a><a href="https://github.com/getyourgrind/motchi/issues">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </section>
 <script src="szene.js"></script>
 <script src="motchi.js"></script>

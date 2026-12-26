@@ -1,5 +1,7 @@
 # Motchi
 
+**English:** Get more out of your MacBook's notch: music, timers, goals, screenshots and a pet. Free, for macOS 15 or later. Speaks English, German, Spanish, French, Italian, Portuguese and Turkish. **[Website](https://motchi.app/en/)** · **[Download](https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg)**
+
 Mach mehr aus der Notch deines MacBooks: Musik, Timer, Ziele, Screenshots und ein Haustier. Kostenlos, für macOS 15 oder neuer.
 
 **[Zur Webseite](https://motchi.app/)** · **[Laden](https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg)**

@@ -10,6 +10,11 @@
 <meta property="og:image" content="https://motchi.app/bilder/vorschau.jpg">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="bilder/icon.png">
+<link rel="alternate" hreflang="de" href="https://motchi.app/addons">
+<link rel="alternate" hreflang="en" href="https://motchi.app/en/addons">
+<link rel="alternate" hreflang="x-default" href="https://motchi.app/en/addons">
+<script id="sprache">/* Wer von außen kommt und kein Deutsch eingestellt hat, landet auf Englisch. Innerhalb der Seite entscheidet der Link. */
+if(!/^de/i.test(navigator.language||'de')&&!document.referrer.startsWith(location.origin+'/')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace('/en/addons'+location.search+location.hash)</script>
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="addons.css">
 </head>
@@ -110,7 +115,7 @@
 <section class="ende">
   <div><h2>Dein eigenes?</h2><p>Ein Add-on ist ein Ordner mit einer kleinen Webseite. In Motchi: Zahnrad, dann bei „Add-ons“ auf „Eigenes“. Es darf nur, was du ihm erlaubst.</p></div>
   <div><h2>Noch kein Motchi?</h2><p>Mischpult, Spickzettel und Putzmodus gibt es ab Motchi 1.3.</p><a class="laden" href="https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg">Motchi laden</a></div>
-  <footer><a href="index.html">Motchi</a><a href="https://github.com/getyourgrind/motchi/issues">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+  <footer><a href="index.html">Motchi</a><a href="/en/addons" hreflang="en" lang="en">English</a><a href="https://github.com/getyourgrind/motchi/issues">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </section>
 <script src="addons.js"></script>
 </body>

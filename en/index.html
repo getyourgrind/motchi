@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motchi for the MacBook notch</title>
+<meta name="description" content="Motchi turns your MacBook's notch into something useful: music, timers, goals, screenshots and a pet. Free.">
+<meta property="og:title" content="Motchi: Something lives up there now">
+<meta property="og:description" content="Music, timers, goals, screenshots and a pet, right in your MacBook's notch. Free.">
+<meta property="og:image" content="https://motchi.app/bilder/vorschau-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/bilder/icon.png">
+<link rel="alternate" hreflang="de" href="https://motchi.app/">
+<link rel="alternate" hreflang="en" href="https://motchi.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://motchi.app/en/">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<canvas id="szene" aria-hidden="true"></canvas>
+<div id="tierchen" aria-hidden="true"></div>
+<div id="vorhang" aria-hidden="true"></div>
+
+<nav id="leiste">
+  <a href="#start"><b>Motchi</b></a><a href="#laden">Download</a><a class="breit" href="addons.html">Add-ons</a><a class="breit" href="#mehr">Good to know</a>
+  <span></span>
+  <a class="breit" href="/" hreflang="de" lang="de">Deutsch</a><a class="breit" href="imprint.html">Imprint</a><a class="breit" href="privacy.html">Privacy</a>
+</nav>
+<div id="motchi" role="region" aria-label="Try the notch"></div>
+
+<main id="tag">
+  <section id="start"><div class="satz"><h1>Something lives up there now.</h1><p>Motchi makes your MacBook's notch the most useful spot on the screen. <span class="maus">Move your mouse up there.</span><span class="finger">Give it a tap.</span> Then scroll through the day.</p></div></section>
+  <section><div class="satz"><h2>Math. 25&nbsp;minutes. Go.</h2><p>Every goal has its own timer, even three at once. Check one off up there and see what Motchi does.</p></div></section>
+  <section><div class="satz"><h2>Five screenshots, one grab.</h2><p>They gather in the notch by themselves. Then you drag all of them into the chat together.</p></div></section>
+  <section><div class="satz"><h2>Text from anything you see.</h2><p><kbd>⌘⇧2</kbd>: press, drag a box, paste. Just copied: <output id="kopie">nothing yet</output></p></div></section>
+  <section><div class="satz"><h2>Now everybody, quiet.</h2><p>The focus curtain darkens everything except the window you are working in. The switch is up there.</p></div></section>
+  <section><div class="satz"><h2>Your song colors the sky.</h2><p>Press next up there and look outside. With Motchi, a landscape like this lives on your desktop too.</p></div></section>
+  <section><div class="satz"><h2>You are the notch.</h2><p>Left, right, let nothing through. Motchi throws, and he gets faster.</p></div></section>
+  <section id="laden"><div class="satz"><h2>Good night, Motchi.</h2><p>From tomorrow he lives with you. Free, for macOS 15 or later.</p><a class="laden" href="https://github.com/getyourgrind/motchi/releases/latest/download/Motchi.dmg">Get Motchi</a></div></section>
+</main>
+
+<section id="mehr">
+  <div>
+    <h2>How to get Motchi on your Mac</h2>
+    <p>Open Motchi.dmg, drag Motchi into the Applications folder (it is called “Programme” there), start it. The notch opens once to say hello. macOS only asks about calendar, camera or contacts when you use the feature.</p>
+    <p>Motchi looks best on a MacBook with a notch. Without one, on a Mac mini for example, he sits in a small bar at the top center. If you like, it only comes out when you move the mouse there. He speaks English, German, Spanish, French, Italian, Portuguese and Turkish.</p>
+  </div>
+  <div>
+    <details open><summary>What else can Motchi do?</summary><p>Control Spotify and Apple Music, show your events, answer calls, remember what you copied, act as a quick mirror, keep your Mac awake, show volume and battery. Your pet follows the mouse with its eyes, eats files you want gone, and gets angry at three in the morning. Hide whatever you don't need.</p></details>
+    <details><summary>Are there add-ons?</summary><p>Yes, in the <a href="addons.html">add-on store</a>: turn down single apps, read a script right under the camera, squeeze videos to a fixed size, and a few silly things. You can try everything there.</p></details>
+    <details><summary>Can I build my own?</summary><p>Yes. An add-on is a folder with a small web page. It gets its own icon in the notch and can only do what you allow when you add it.</p></details>
+    <details><summary>What happens to my data?</summary><p>Goals, images and texts stay on your Mac. There is no account. At launch and about once a day Motchi asks GitHub for updates. All I can see is how many Macs do that in total. Album covers come straight from Spotify.</p></details>
+    <details><summary>Will Motchi stay free?</summary><p>For now, yes. There may be a paid version later. I can switch off old versions, for example if they have a bug.</p></details>
+  </div>
+  <footer><span>A side project by getyourgrind</span><a href="/" hreflang="de" lang="de">Deutsch</a><a href="https://github.com/getyourgrind/motchi/issues">Report a bug</a><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></footer>
+</section>
+<script src="/szene.js"></script>
+<script src="/motchi.js"></script>
+</body>
+</html>
