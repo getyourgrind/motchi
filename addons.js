@@ -13,6 +13,26 @@ b.addEventListener('click',()=>{if(laeuft)return;laeuft=1;b.classList.add('klein
   requestAnimationFrame(function zahl(t){const k=Math.min(1,Math.max(0,(t-t0)/550));o.textContent=(84-74.2*k).toLocaleString('de-DE',{maximumFractionDigits:k<1?0:1})+' MB';if(k<1)requestAnimationFrame(zahl)});
   setTimeout(()=>{b.classList.remove('klein');b.style.translate='';o.textContent='84 MB';laeuft=0},4200)})}
 
+// --- Mischpult
+{const s=$('#misch'),B=[...s.querySelectorAll('.box')].map((b,n)=>({m:$('i',b),r:$('input',b),o:$('output',b),takt:[320,470,610][n]}));let sicht=false,lauf=0;
+const male=z=>{B.forEach(b=>{const v=b.r.value/100,k=ruhig.matches?.5:Math.pow(Math.abs(Math.sin(z/b.takt)),6);b.m.style.scale=.55+v*(.45+k*.5)});lauf=sicht&&!ruhig.matches?requestAnimationFrame(male):0};
+B.forEach(b=>b.r.addEventListener('input',()=>{b.o.textContent=b.r.value==='0'?'Still':b.r.value+' %';if(!lauf)male(performance.now())}));
+new IntersectionObserver(([e])=>{sicht=e.isIntersecting;cancelAnimationFrame(lauf);male(performance.now())}).observe(s)}
+
+// --- Spickzettel
+{const s=$('#spick'),l=$('.lauf',s),p=$('p',l),b=$('.vorlesen',s),r=$('input',s),worte=p.textContent.trim().split(/\s+/).length;let y=0,an=0,t0=0;
+const setz=()=>p.style.transform=`translateY(${-y}px)`,lauf=t=>{const h=p.offsetHeight;y+=Math.min(100,t-t0)/1000*h/(worte/r.value*60);t0=t;if(y>=h){y=0;an=0;b.textContent='Noch mal';return setz()}setz();an=requestAnimationFrame(lauf)};
+b.addEventListener('click',()=>{if(an){cancelAnimationFrame(an);an=0;b.textContent='Weiter';return}t0=performance.now();b.textContent='Anhalten';an=requestAnimationFrame(lauf)})}
+
+// --- Putzmodus
+{const s=$('#putz'),m=$('.mac',s),z=$('.zeile span',s),b=$('.sperren',s),f=$('.tasten',s);let uhr=0,text='';
+f.innerHTML=['QWERTZUIOP','ASDFGHJKL','YXCVBNM'].map(r=>'<div>'+[...r].map(c=>`<button aria-label="Taste ${c}">${c}</button>`).join('')+'</div>').join('');
+const tipp=t=>{t.classList.add('runter');setTimeout(()=>t.classList.remove('runter'),130);if(!uhr){text=(text+t.textContent.toLowerCase()).slice(-40);z.textContent=text}};
+f.addEventListener('pointerover',e=>{const t=e.target.closest('button');if(t&&(e.pointerType==='mouse'))tipp(t)});
+f.addEventListener('click',e=>{const t=e.target.closest('button');if(t)tipp(t)});
+const auf=()=>{clearInterval(uhr);uhr=0;m.classList.remove('zu');text='';z.textContent='';b.textContent='Putzmodus an'};
+b.addEventListener('click',()=>{if(uhr)return auf();let n=10;m.classList.add('zu');z.textContent=n;b.textContent='Wisch jetzt noch mal drüber';uhr=setInterval(()=>{if(--n<=0)auf();else z.textContent=n},1000)})}
+
 // --- Stummtaste
 {const s=$('#stumm'),b=$('.mikro',s),w=[...s.querySelectorAll('.wellen i')],t=$('.sagt',s);let aus=false,sicht=false,lauf=0;
 const male=z=>{w.forEach((i,n)=>i.style.scale='1 '+(aus?.06:ruhig.matches?.3+.4*Math.abs(Math.sin(n)):.15+.8*Math.abs(Math.sin(z/210+n*1.7)*Math.sin(z/530+n*.6))));lauf=sicht&&!aus&&!ruhig.matches?requestAnimationFrame(male):0};
